@@ -1179,6 +1179,24 @@ OpenJarvis respects the following environment variables:
 In the desktop app, you can save `ATLASCLOUD_API_KEY` in **Cloud Models** or
 **Settings → API Keys** instead of setting an environment variable.
 
+### Kokoro ONNX speech output
+
+The optional `kokoro_onnx` backend synthesizes French locally with the
+`ff_siwis` voice. Install the runtime with `pip install kokoro-onnx soundfile`,
+download `kokoro-v1.0.onnx` and `voices-v1.0.bin`, and set:
+
+```toml
+[speech]
+tts_backend = "kokoro_onnx"
+voice_id = "ff_siwis"
+```
+
+By default, the model files are read from
+`~/.local/share/openjarvis/models/kokoro-onnx` (or the platform-equivalent
+OpenJarvis data directory). Set `OPENJARVIS_KOKORO_ONNX_MODEL_DIR` to use another
+directory. The backend rejects empty text and unsupported output formats, and
+splits longer text into synthesis chunks.
+
 ### ElevenLabs speech output
 
 To select ElevenLabs, set `tts_backend = "elevenlabs"` in `[speech]` and provide
